@@ -13,7 +13,7 @@
 		<file>jdnp3-outstation.log</file>
 		
 		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-			<fileNamePattern>jdnp3-outstation.%d{yyyy-MM-dd}.log</fileNamePattern>
+			<fileNamePattern>jdnp3-outstation.%d{yyyy-MM-dd}-{%i}.log</fileNamePattern>
 			<maxHistory>30</maxHistory>
 			
 			<timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
