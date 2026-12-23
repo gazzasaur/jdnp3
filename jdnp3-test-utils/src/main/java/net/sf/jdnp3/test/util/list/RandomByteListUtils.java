@@ -29,16 +29,16 @@ public class RandomByteListUtils {
 	
 	public static void randomise(List<Byte> data) {
 		List<Byte> original = new ArrayList<>(data);
-		int changeCount = RandomUtils.nextInt(0, 1000);
+		int changeCount = RandomUtils.secure().randomInt(0, 1000);
 		for (int i = 0; i < changeCount || original.equals(data); ++i) {
-			double chance = RandomUtils.nextDouble(0, 1);
-			int index = RandomUtils.nextInt(0, (data.size() - 1 >= 0) ? data.size() : 0);
+			double chance = RandomUtils.secure().randomInt(0, 1);
+			int index = RandomUtils.secure().randomInt(0, (data.size() - 1 >= 0) ? data.size() : 0);
 			if (chance < 0.1 && data.size() > 0) {
 				data.remove(index);
 			} else if (chance < 0.8 && data.size() > 0) {
-				data.set(index, RandomUtils.nextBytes(1)[0]);
+				data.set(index, RandomUtils.secure().randomBytes(1)[0]);
 			} else {
-				data.add(RandomUtils.nextBytes(1)[0]);
+				data.add(RandomUtils.secure().randomBytes(1)[0]);
 			}
 		}
 	}

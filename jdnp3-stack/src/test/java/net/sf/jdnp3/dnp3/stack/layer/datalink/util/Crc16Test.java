@@ -19,12 +19,11 @@ import static java.util.Arrays.asList;
 import static net.sf.jdnp3.dnp3.stack.layer.datalink.util.Crc16.computeCrc;
 import static org.apache.commons.codec.binary.Hex.decodeHex;
 import static org.apache.commons.lang3.ArrayUtils.toObject;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class Crc16Test {
 	@Test
@@ -34,7 +33,7 @@ public class Crc16Test {
 	
 	@Test
 	public void testCrcGeneration() throws Exception {
-		assertThat(computeCrc(new ArrayList<Byte>()), is(0xFFFF));
-		assertThat(computeCrc(asList(toObject(decodeHex("b00b1e55".toCharArray())))), is(0x22BB));
+		assertThat(computeCrc(new ArrayList<Byte>())).isEqualTo(0xFFFF);
+		assertThat(computeCrc(asList(toObject(decodeHex("b00b1e55".toCharArray()))))).isEqualTo(0x22BB);
 	}
 }

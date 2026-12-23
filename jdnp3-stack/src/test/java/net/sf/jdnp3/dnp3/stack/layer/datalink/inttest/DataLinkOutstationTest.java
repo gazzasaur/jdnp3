@@ -1,8 +1,7 @@
 package net.sf.jdnp3.dnp3.stack.layer.datalink.inttest;
 
 import static net.sf.jdnp3.dnp3.stack.layer.datalink.model.Direction.MASTER_TO_OUTSTATION;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -12,8 +11,8 @@ import java.util.concurrent.Executors;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.RandomUtils;
 import org.apache.commons.lang3.mutable.MutableObject;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import net.sf.jdnp3.dnp3.stack.layer.datalink.model.DataLinkFrame;
 import net.sf.jdnp3.dnp3.stack.layer.datalink.model.FunctionCode;
@@ -26,7 +25,7 @@ import net.sf.jdnp3.dnp3.stack.nio.DataPump;
 public class DataLinkOutstationTest {
     @Test
     public void testUnconfirmedUserData() throws Exception {
-        int testPort = RandomUtils.nextInt(40000, 60000);
+        int testPort = RandomUtils.secure().randomInt(40000, 60000);
 
         TcpServerDataLinkService outstationDataLinkLayer = new TcpServerDataLinkService();
         StatefulDataLinkInterceptor outstationDataLinkInterceptor = new StatefulDataLinkInterceptor(false, outstationDataLinkLayer, 1234, (MessageProperties messageProperties, List<Byte> data) -> {
@@ -51,7 +50,7 @@ public class DataLinkOutstationTest {
         outstationDataLinkLayer.addDataLinkLayerListener(outstationDataLinkInterceptor);
         outstationDataLinkLayer.start();
 
-        MutableObject echoedResponse = new MutableObject<String>();
+        MutableObject<String> echoedResponse = new MutableObject<>();
         TcpClientDataLinkService masterStationLataLinkLayer = new TcpClientDataLinkService("localhost", testPort);
         StatefulDataLinkInterceptor masterStationDataLinkInterceptor = new StatefulDataLinkInterceptor(true, masterStationLataLinkLayer, 200, (messageProperties, data) -> {
             synchronized (echoedResponse) {
@@ -77,16 +76,16 @@ public class DataLinkOutstationTest {
 
         Thread.sleep(100);
 
-        assertThat(echoedResponse.getValue(), is("Outstation: Hi"));
+        assertThat(echoedResponse.get()).isEqualTo("Outstation: Hi");
 
         outstationDataLinkLayer.close();
         masterStationLataLinkLayer.close();
     }
 
-    @Ignore
+    @Disabled
     @Test
     public void testConfirmedUserData() throws Exception {
-        int testPort = RandomUtils.nextInt(40000, 60000);
+        int testPort = RandomUtils.secure().randomInt(40000, 60000);
 
         TcpServerDataLinkService outstationDataLinkLayer = new TcpServerDataLinkService();
         StatefulDataLinkInterceptor outstationDataLinkInterceptor = new StatefulDataLinkInterceptor(false, outstationDataLinkLayer, 1234, (MessageProperties messageProperties, List<Byte> data) -> {
@@ -160,7 +159,7 @@ public class DataLinkOutstationTest {
 
         Thread.sleep(100);
 
-        assertThat(echoedResponse.getValue(), is("Outstation: Hi"));
+        assertThat(echoedResponse.get()).isEqualTo("Outstation: Hi");
 
         dataLinkFrame.setData(Arrays.asList(ArrayUtils.toObject("Yo".getBytes())));
         dataLinkFrame.getDataLinkFrameHeader().setFcb(false);
@@ -168,7 +167,7 @@ public class DataLinkOutstationTest {
 
         Thread.sleep(100);
 
-        assertThat(echoedResponse.getValue(), is("Outstation: Yo"));
+        assertThat(echoedResponse.get()).isEqualTo("Outstation: Yo");
 
         outstationDataLinkLayer.close();
         masterStationLataLinkLayer.close();
@@ -176,7 +175,7 @@ public class DataLinkOutstationTest {
 
     @Test
     public void testConfirmedUserDataBeforeReset() throws Exception {
-        int testPort = RandomUtils.nextInt(40000, 60000);
+        int testPort = RandomUtils.secure().randomInt(40000, 60000);
 
         TcpServerDataLinkService outstationDataLinkLayer = new TcpServerDataLinkService();
         StatefulDataLinkInterceptor outstationDataLinkInterceptor = new StatefulDataLinkInterceptor(false, outstationDataLinkLayer, 1234, (MessageProperties messageProperties, List<Byte> data) -> {
@@ -238,7 +237,7 @@ public class DataLinkOutstationTest {
 
         Thread.sleep(100);
 
-        assertThat(echoedResponse.getValue(), is("Nope"));
+        assertThat(echoedResponse.get()).isEqualTo("Nope");
 
         outstationDataLinkLayer.close();
         masterStationLataLinkLayer.close();

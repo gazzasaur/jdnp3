@@ -15,18 +15,12 @@
  */
 package net.sf.jdnp3.dnp3.stack.layer.datalink.model;
 
-import static org.hamcrest.CoreMatchers.equalTo;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.CoreMatchers.not;
-import static org.hamcrest.CoreMatchers.notNullValue;
-import static org.hamcrest.CoreMatchers.sameInstance;
-import static org.hamcrest.MatcherAssert.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 
-import org.hamcrest.CoreMatchers;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import net.sf.jdnp3.test.util.list.RandomByteListUtils;
 
@@ -34,7 +28,7 @@ public class DataLinkFrameTest {
 	private List<Byte> randomData;
 	private DataLinkFrameHeader dataLinkFrameHeader;
 	
-	@Before
+	@BeforeEach
 	public void setup() {
 		randomData = RandomByteListUtils.create();
 		dataLinkFrameHeader = new DataLinkFrameHeader();
@@ -43,28 +37,28 @@ public class DataLinkFrameTest {
 	@Test
 	public void testHeaderValue() {
 		DataLinkFrame subject = new DataLinkFrame();
-		assertThat(subject.getDataLinkFrameHeader(), notNullValue());
+		assertThat(subject.getDataLinkFrameHeader()).isNotNull();
 		subject.setDataLinkFrameHeader(dataLinkFrameHeader);
-		assertThat(subject.getDataLinkFrameHeader(), sameInstance(dataLinkFrameHeader));
+		assertThat(subject.getDataLinkFrameHeader()).isSameAs(dataLinkFrameHeader);
 	}
 	
 	@Test
 	public void testDataInitialValue() {
 		DataLinkFrame subject = new DataLinkFrame();
-		assertThat(subject.getData(), notNullValue());
-		assertThat(subject.getData().size(), is(0));
-		assertThat(subject.getData().getClass().getCanonicalName(), CoreMatchers.is("java.util.Collections.UnmodifiableRandomAccessList"));
+		assertThat(subject.getData()).isNotNull();
+		assertThat(subject.getData().size()).isEqualTo(0);
+		assertThat(subject.getData().getClass().getCanonicalName()).isEqualTo("java.util.Collections.UnmodifiableRandomAccessList");
 	}
 	
 	@Test
 	public void testDataNewValue() {
 		DataLinkFrame subject = new DataLinkFrame();
 		subject.setData(randomData);
-		assertThat(subject.getData(), equalTo(randomData));
-		assertThat(subject.getData().size(), is(randomData.size()));
-		assertThat(subject.getData(), not(sameInstance(randomData)));
-		assertThat(subject.getData().getClass().getCanonicalName(), CoreMatchers.is("java.util.Collections.UnmodifiableRandomAccessList"));
+		assertThat(subject.getData()).isEqualTo(randomData);
+		assertThat(subject.getData().size()).isEqualTo(randomData.size());
+		assertThat(subject.getData()).isNotSameAs(randomData);
+		assertThat(subject.getData().getClass().getCanonicalName()).isEqualTo("java.util.Collections.UnmodifiableRandomAccessList");
 		RandomByteListUtils.randomise(randomData);
-		assertThat(subject.getData(), not(equalTo(randomData)));
+		assertThat(subject.getData()).isNotEqualTo(randomData);
 	}
 }

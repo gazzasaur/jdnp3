@@ -15,17 +15,14 @@
  */
 package net.sf.jdnp3.dnp3.stack.utils;
 
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.Assert.fail;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import org.hamcrest.CoreMatchers;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class DataUtilsTest {
 	private Random random = new Random();
@@ -106,13 +103,13 @@ public class DataUtilsTest {
 	private void performAddIntegerTest_Happy(int octetCount, long value, Integer... expectedBytes) {
 		List<Byte> data = new ArrayList<>();
 		DataUtils.addInteger(value, octetCount, data);
-		assertThat(data, is(integerArrayToByteList(expectedBytes)));
+		assertThat(data).isEqualTo(integerArrayToByteList(expectedBytes));
 	}
 
 	private void performGetIntegerTest_Happy(int index, int octetCount, long expectedValue, Integer... actualBytes) {
 		List<Byte> data = integerArrayToByteList(actualBytes);
 		long actualValue = DataUtils.getInteger(index, octetCount, data);
-		assertThat(actualValue, is(expectedValue));
+		assertThat(actualValue).isEqualTo(expectedValue);
 	}
 
 	private void performAddIntegerTest_Sad(int octetCount) {
@@ -122,7 +119,7 @@ public class DataUtilsTest {
 			DataUtils.addInteger(value, octetCount, data);
 			fail();
 		} catch (Exception e) {
-			assertThat(data.size(), is(0));
+			assertThat(data.size()).isEqualTo(0);
 		}
 	}
 
@@ -130,7 +127,7 @@ public class DataUtilsTest {
 		List<Byte> data = integerArrayToByteList(integers);
 		try {
 			DataUtils.getInteger(index, octetCount, data);
-			Assert.fail();
+			fail();
 		} catch (Exception e) {
 		}
 	}
@@ -138,18 +135,18 @@ public class DataUtilsTest {
 	private void performAddFloatTest_Happy(double value, Integer... expectedBytes) {
 		List<Byte> data = new ArrayList<>();
 		DataUtils.addFloat((float) value, data);
-		assertThat(data, is(integerArrayToByteList(expectedBytes)));
+		assertThat(data).isEqualTo(integerArrayToByteList(expectedBytes));
 	}
 	
 	private void performAddDoubleTest_Happy(double value, Integer... expectedBytes) {
 		List<Byte> data = new ArrayList<>();
 		DataUtils.addDouble(value, data);
-		assertThat(data, is(integerArrayToByteList(expectedBytes)));
+		assertThat(data).isEqualTo(integerArrayToByteList(expectedBytes));
 	}
 
 	private void performTrimTest(int trimCount, List<Byte> data, List<Byte> expectedData) {
 		DataUtils.trim(trimCount, data);
-		assertThat(data, CoreMatchers.is(expectedData));
+		assertThat(data).isEqualTo(expectedData);
 	}
 
 	private List<Byte> integerArrayToByteList(Integer... integers) {

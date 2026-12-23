@@ -16,8 +16,8 @@
 package net.sf.jdnp3.dnp3.stack.layer.application.message.decoder.object.generic;
 
 import static java.util.Arrays.asList;
-import static javax.xml.bind.DatatypeConverter.parseHexBinary;
 import static net.sf.jdnp3.dnp3.stack.layer.application.model.object.core.ObjectTypeConstants.CUSTOM;
+import static jakarta.xml.bind.DatatypeConverter.parseHexBinary;
 import static net.sf.jdnp3.dnp3.stack.utils.DataUtils.trim;
 import static org.apache.commons.lang3.ArrayUtils.toObject;
 

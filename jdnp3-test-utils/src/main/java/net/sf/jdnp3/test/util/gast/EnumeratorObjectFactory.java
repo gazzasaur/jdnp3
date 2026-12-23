@@ -24,7 +24,7 @@ public class EnumeratorObjectFactory implements ObjectFactory {
 	}
 
 	public Object createRandomInstance(Class<?> clazz) {
-		return clazz.getEnumConstants()[RandomUtils.nextInt(0, clazz.getEnumConstants().length)];
+		return clazz.getEnumConstants()[RandomUtils.secure().randomInt(0, clazz.getEnumConstants().length)];
 		
 	}
 

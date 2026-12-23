@@ -16,10 +16,9 @@
 package net.sf.jdnp3.dnp3.stack.layer.datalink.util;
 
 import static net.sf.jdnp3.dnp3.stack.layer.datalink.util.DataLinkConstants.DNP3_START_BYTES;
-import static org.hamcrest.CoreMatchers.is;
+import static org.assertj.core.api.Assertions.assertThat;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class DataLinkConstantsTest {
 	@Test
@@ -29,6 +28,6 @@ public class DataLinkConstantsTest {
 	
 	@Test
 	public void testConstants() {
-		assertThat(DNP3_START_BYTES, is(0x6405));
+		assertThat(DNP3_START_BYTES).isEqualTo(0x6405);
 	}
 }

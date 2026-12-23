@@ -15,7 +15,7 @@
  */
 package net.sf.jdnp3.dnp3.stack.message;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class BasicChannelIdTest {
 	

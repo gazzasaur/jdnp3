@@ -4,19 +4,19 @@
 
 	<groupId>net.sf.jdnp3</groupId>
 	<artifactId>jdnp3-project</artifactId>
-	<version>0.12.11</version>
+	<version>0.13.0</version>
 	<packaging>pom</packaging>
 
 	<name>jdnp3-project</name>
 	<url>https://github.com/gazzasaur/jdnp3</url>
 
 	<properties>
-		<maven.compiler.target>1.8</maven.compiler.target>
-		<maven.compiler.source>1.8</maven.compiler.source>
+		<maven.compiler.target>21</maven.compiler.target>
+		<maven.compiler.source>21</maven.compiler.source>
 
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<net.sf.jdnp3.version>0.12.11</net.sf.jdnp3.version>
-		<org.slf4j.version>1.7.36</org.slf4j.version>
+		<net.sf.jdnp3.version>0.13.0</net.sf.jdnp3.version>
+		<org.slf4j.version>2.0.20</org.slf4j.version>
 	</properties>
 
 	<dependencies>
@@ -37,22 +37,22 @@
 		</dependency>
 
 		<dependency>
-			<groupId>junit</groupId>
-			<artifactId>junit</artifactId>
-			<version>4.13.2</version>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>6.1.3</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.mockito</groupId>
-			<artifactId>mockito-inline</artifactId>
-			<version>4.11.0</version>
-			<scope>test</scope>
+		    <groupId>org.mockito</groupId>
+		    <artifactId>mockito-junit-jupiter</artifactId>
+		    <version>5.25.0</version>
+		    <scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.hamcrest</groupId>
-			<artifactId>hamcrest-all</artifactId>
-			<version>1.3</version>
-			<scope>test</scope>
+		    <groupId>org.assertj</groupId>
+		    <artifactId>assertj-core</artifactId>
+		    <version>3.27.7</version>
+		    <scope>test</scope>
 		</dependency>
 	</dependencies>
 

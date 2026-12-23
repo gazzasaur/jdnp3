@@ -26,7 +26,7 @@ public class IntegerObjectFactory implements ObjectFactory {
 	}
 
 	public Object createRandomInstance(Class<?> clazz) {
-		return ((new Random().nextBoolean()) ? -1 : 1) * RandomUtils.nextInt(0, Integer.MAX_VALUE);
+		return ((new Random().nextBoolean()) ? -1 : 1) * RandomUtils.secure().randomInt(0, Integer.MAX_VALUE);
 	}
 
 	public boolean areEqual(Object expected, Object actual) {

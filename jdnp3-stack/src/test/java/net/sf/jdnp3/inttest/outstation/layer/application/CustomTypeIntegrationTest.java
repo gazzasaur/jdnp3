@@ -15,14 +15,13 @@
  */
 package net.sf.jdnp3.inttest.outstation.layer.application;
 
+import static jakarta.xml.bind.DatatypeConverter.parseHexBinary;
+import static jakarta.xml.bind.DatatypeConverter.printHexBinary;
 import static java.util.Arrays.asList;
-import static javax.xml.bind.DatatypeConverter.parseHexBinary;
-import static javax.xml.bind.DatatypeConverter.printHexBinary;
 import static net.sf.jdnp3.dnp3.stack.layer.application.message.model.packet.FunctionCode.WRITE;
 import static org.apache.commons.lang3.ArrayUtils.toObject;
 import static org.apache.commons.lang3.ArrayUtils.toPrimitive;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 
@@ -36,8 +35,8 @@ import net.sf.jdnp3.dnp3.stack.layer.application.service.ApplicationTransport;
 import net.sf.jdnp3.dnp3.stack.layer.application.service.InternalStatusProvider;
 import net.sf.jdnp3.dnp3.stack.message.MessageProperties;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.bridge.SLF4JBridgeHandler;
 
 public class CustomTypeIntegrationTest {
@@ -52,7 +51,7 @@ public class CustomTypeIntegrationTest {
 	};
 	private InternalStatusProvider mockInternalStatusProvider = new SimpleInternalStatusProvider();
 	
-	@Before
+	@BeforeEach
 	public void setup() {
 		SLF4JBridgeHandler.removeHandlersForRootLogger();
 		SLF4JBridgeHandler.install();
@@ -71,7 +70,7 @@ public class CustomTypeIntegrationTest {
 	public void readAllDefault() {
 		List<Byte> data = asList(toObject(parseHexBinary("C30246011B01290700000000007F0080000000000000000000000000000000000000000000000009004944")));
 		outstation.getApplicationLayer().dataReceived(dummyMessageProperties, data);
-		assertThat(transportData, is("C381000046011B01290700000000007F00800000000000000009005065"));
+		assertThat(transportData).isEqualTo("C381000046011B01290700000000007F00800000000000000009005065");
 	}
 	
 	private void buildOutstation() {

@@ -15,7 +15,7 @@
  */
 package net.sf.jdnp3.dnp3.stack.layer.datalink.model;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class DirectionTest {
 	@Test

@@ -19,10 +19,10 @@ import static java.util.Arrays.asList;
 
 import java.util.List;
 
+import org.junit.jupiter.api.Test;
+
 import net.sf.jdnp3.test.util.gast.GetterAndSetterTester;
 import net.sf.jdnp3.test.util.gast.MasterGast;
-
-import org.junit.Test;
 
 public class MessagePropertiesTest {
 	private static final List<String> PROPERTIES = asList("sourceAddress", "destinationAddress", "master", "timeReceived", "channelId");

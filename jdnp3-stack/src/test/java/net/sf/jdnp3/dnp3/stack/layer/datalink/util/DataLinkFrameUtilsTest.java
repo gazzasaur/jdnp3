@@ -19,15 +19,14 @@ import static net.sf.jdnp3.dnp3.stack.layer.datalink.model.Direction.MASTER_TO_O
 import static net.sf.jdnp3.dnp3.stack.layer.datalink.model.Direction.OUTSTATION_TO_MASTER;
 import static net.sf.jdnp3.dnp3.stack.layer.datalink.model.FunctionCode.UNCONFIRMED_USER_DATA;
 import static net.sf.jdnp3.dnp3.stack.layer.datalink.util.DataLinkFrameUtils.computeControlField;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.Random;
 
+import org.junit.jupiter.api.Test;
+
 import net.sf.jdnp3.dnp3.stack.layer.datalink.model.DataLinkFrameHeader;
 import net.sf.jdnp3.dnp3.stack.layer.datalink.model.Direction;
-
-import org.junit.Test;
 
 public class DataLinkFrameUtilsTest {
 	private Random random = new Random();
@@ -39,15 +38,15 @@ public class DataLinkFrameUtilsTest {
 	
 	@Test
 	public void testCrcGeneration() throws Exception {
-		assertThat(DataLinkFrameUtils.headerLengthToRawLength(-100), is(-107));
-		assertThat(DataLinkFrameUtils.headerLengthToRawLength(-10), is(-5));
-		assertThat(DataLinkFrameUtils.headerLengthToRawLength(0), is(5));
-		assertThat(DataLinkFrameUtils.headerLengthToRawLength(10), is(17));
-		assertThat(DataLinkFrameUtils.headerLengthToRawLength(20), is(27));
-		assertThat(DataLinkFrameUtils.headerLengthToRawLength(21), is(28));
-		assertThat(DataLinkFrameUtils.headerLengthToRawLength(22), is(31));
-		assertThat(DataLinkFrameUtils.headerLengthToRawLength(50), is(61));
-		assertThat(DataLinkFrameUtils.headerLengthToRawLength(100), is(117));
+		assertThat(DataLinkFrameUtils.headerLengthToRawLength(-100)).isEqualTo(-107);
+		assertThat(DataLinkFrameUtils.headerLengthToRawLength(-10)).isEqualTo(-5);
+		assertThat(DataLinkFrameUtils.headerLengthToRawLength(0)).isEqualTo(5);
+		assertThat(DataLinkFrameUtils.headerLengthToRawLength(10)).isEqualTo(17);
+		assertThat(DataLinkFrameUtils.headerLengthToRawLength(20)).isEqualTo(27);
+		assertThat(DataLinkFrameUtils.headerLengthToRawLength(21)).isEqualTo(28);
+		assertThat(DataLinkFrameUtils.headerLengthToRawLength(22)).isEqualTo(31);
+		assertThat(DataLinkFrameUtils.headerLengthToRawLength(50)).isEqualTo(61);
+		assertThat(DataLinkFrameUtils.headerLengthToRawLength(100)).isEqualTo(117);
 	}
 	
 	@Test
@@ -62,7 +61,7 @@ public class DataLinkFrameUtilsTest {
 		DataLinkFrameHeader header = createRandomHeader();
 		header.setPrimary(primary);
 		header.setDirection(direction);
-		assertThat(computeControlField(header), is((byte) expectedControlField));
+		assertThat(computeControlField(header)).isEqualTo((byte) expectedControlField);
 	}
 
 	private DataLinkFrameHeader createRandomHeader() {

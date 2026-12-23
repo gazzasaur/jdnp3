@@ -16,10 +16,9 @@
 package net.sf.jdnp3.dnp3.stack.message;
 
 import static net.sf.jdnp3.dnp3.stack.message.ChannelIdConstants.SELF_CHANNEL_ID;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class ChannelIdConstantsTest {
 	@Test
@@ -29,6 +28,6 @@ public class ChannelIdConstantsTest {
 	
 	@Test
 	public void testValue() {
-		assertThat(SELF_CHANNEL_ID, is(SELF_CHANNEL_ID));
+		assertThat(SELF_CHANNEL_ID).isEqualTo(SELF_CHANNEL_ID);
 	}
 }

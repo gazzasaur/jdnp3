@@ -21,19 +21,19 @@ import static org.mockito.Mockito.when;
 import java.util.ArrayList;
 import java.util.Random;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.MockedStatic;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import net.sf.jdnp3.dnp3.stack.layer.datalink.model.DataLinkFrameHeader;
 import net.sf.jdnp3.dnp3.stack.layer.datalink.util.Crc16;
 import net.sf.jdnp3.dnp3.stack.layer.datalink.util.DataLinkFrameUtils;
 import net.sf.jdnp3.dnp3.stack.utils.DataUtils;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class DataLinkFrameHeaderEncoderTest {
 	Random random = new Random();
 	
@@ -48,7 +48,7 @@ public class DataLinkFrameHeaderEncoderTest {
 	private int randomDestination;
 	private byte randomControlField;
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		randomCrc = random.nextInt();
 		randomLength = random.nextInt();

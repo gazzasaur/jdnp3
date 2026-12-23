@@ -1,18 +1,17 @@
 package net.sf.jdnp3.ui.web.outstation.message.ws.handler.binary;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.samePropertyValuesAs;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.util.HashMap;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import net.sf.jdnp3.ui.web.outstation.database.core.DatabaseManager;
 import net.sf.jdnp3.ui.web.outstation.database.point.binary.BinaryInputDataPoint;
@@ -20,7 +19,7 @@ import net.sf.jdnp3.ui.web.outstation.main.OutstationDevice;
 import net.sf.jdnp3.ui.web.outstation.message.ws.core.Messanger;
 import net.sf.jdnp3.ui.web.outstation.message.ws.model.binary.BinaryInputMessage;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class BinaryInputMessageHandlerTest {
     @Mock private Messanger mockMessanger;
     @Mock private DatabaseManager mockDatabaseManager;
@@ -65,6 +64,6 @@ public class BinaryInputMessageHandlerTest {
         subject.processMessage(mockMessanger, mockOutstationDevice, inputMessage);
         verify(mockDatabaseManager).setBinaryInputDataPoint(captor.capture());
 
-        assertThat(captor.getValue(), samePropertyValuesAs(expectedBinaryInputDataPoint));
+        assertThat(captor.getValue()).usingRecursiveComparison().isEqualTo(expectedBinaryInputDataPoint);
     }
 }

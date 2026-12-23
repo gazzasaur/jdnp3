@@ -24,7 +24,7 @@ public class DoubleObjectFactory implements ObjectFactory {
 	}
 
 	public Object createRandomInstance(Class<?> clazz) {
-		return RandomUtils.nextDouble(-1.0 * Double.MAX_VALUE, Double.MAX_VALUE);
+		return RandomUtils.secure().randomDouble(-1.0 * Double.MAX_VALUE, Double.MAX_VALUE);
 	}
 
 	public boolean areEqual(Object expected, Object actual) {

@@ -24,7 +24,7 @@ public class LongObjectFactory implements ObjectFactory {
 	}
 
 	public Object createRandomInstance(Class<?> clazz) {
-		return RandomUtils.nextLong(0, Long.MAX_VALUE) - Long.MAX_VALUE/2;
+		return RandomUtils.secure().randomLong(0, Long.MAX_VALUE) - Long.MAX_VALUE/2;
 	}
 
 	public boolean areEqual(Object expected, Object actual) {

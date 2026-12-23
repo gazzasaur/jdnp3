@@ -16,10 +16,9 @@
 package net.sf.jdnp3.dnp3.stack.layer.datalink.model;
 
 import static net.sf.jdnp3.dnp3.stack.layer.datalink.model.FunctionCode.UNCONFIRMED_USER_DATA;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class FunctionCodeTest {
 	@Test
@@ -29,6 +28,6 @@ public class FunctionCodeTest {
 	
 	@Test
 	public void testFunctionCodeValues() {
-		assertThat(UNCONFIRMED_USER_DATA.getCode(), is(4));
+		assertThat(UNCONFIRMED_USER_DATA.getCode()).isEqualTo(4);
 	}
 }

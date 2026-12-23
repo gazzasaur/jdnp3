@@ -20,7 +20,7 @@ import static net.sf.jdnp3.test.util.gast.MasterGast.testSubject;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class DataLinkFrameHeaderTest {
 	private static final List<String> PROPERTIES = Arrays.asList("source", "destination", "length", "checkSum", "primary", "direction", "functionCode");

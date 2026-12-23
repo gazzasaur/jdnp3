@@ -97,7 +97,7 @@ public class OutstationApplicationLayer implements ApplicationLayer {
 	private static final ScheduledExecutorService UNSOLICITED_THREAD_POOL = Executors.newSingleThreadScheduledExecutor();
 
 	public OutstationApplicationLayer() {
-		UNSOLICITED_THREAD_POOL.scheduleWithFixedDelay(() -> this.sendUnsolicited(), 5000 + RandomUtils.nextInt(0, 1000), 5000 + RandomUtils.nextInt(0, 1000), TimeUnit.MILLISECONDS);
+		UNSOLICITED_THREAD_POOL.scheduleWithFixedDelay(() -> this.sendUnsolicited(), 5000 + RandomUtils.secure().randomInt(0, 1000), 5000 + RandomUtils.secure().randomInt(0, 1000), TimeUnit.MILLISECONDS);
 	}
 	
 	public DataLinkLayer getDataLinkLayer() {

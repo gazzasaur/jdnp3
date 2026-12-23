@@ -15,23 +15,22 @@
  */
 package net.sf.jdnp3.inttest.outstation.layer.application;
 
+import static jakarta.xml.bind.DatatypeConverter.parseHexBinary;
+import static jakarta.xml.bind.DatatypeConverter.printHexBinary;
 import static java.util.Arrays.asList;
-import static javax.xml.bind.DatatypeConverter.parseHexBinary;
-import static javax.xml.bind.DatatypeConverter.printHexBinary;
 import static org.apache.commons.lang3.ArrayUtils.toObject;
 import static org.apache.commons.lang3.ArrayUtils.toPrimitive;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.bridge.SLF4JBridgeHandler;
 
 import net.sf.jdnp3.dnp3.service.outstation.core.Outstation;
@@ -42,7 +41,7 @@ import net.sf.jdnp3.dnp3.stack.layer.application.service.ApplicationTransport;
 import net.sf.jdnp3.dnp3.stack.layer.application.service.InternalStatusProvider;
 import net.sf.jdnp3.dnp3.stack.message.MessageProperties;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class ReadBinaryInputIntegrationTest {
 	private Outstation outstation;
 	private String transportData = "";
@@ -57,7 +56,7 @@ public class ReadBinaryInputIntegrationTest {
 	private InternalStatusProvider mockInternalStatusProvider = new SimpleInternalStatusProvider();
 	@Mock private BinaryInputStaticReadRequestHandler mockBinaryInputStaticReadRequestHandler;
 	
-	@Before
+	@BeforeEach
 	public void setup() {
 		SLF4JBridgeHandler.removeHandlersForRootLogger();
 		SLF4JBridgeHandler.install();
@@ -91,7 +90,7 @@ public class ReadBinaryInputIntegrationTest {
 		List<Byte> data = asList(toObject(parseHexBinary("C701010006")));
 		outstation.addRequestHandler(mockBinaryInputStaticReadRequestHandler);
 		outstation.getApplicationLayer().dataReceived(dummyMessageProperties, data);
-		assertThat(transportData, is("C7810000010100000000010201FF0000018080"));
+		assertThat(transportData).isEqualTo("C7810000010100000000010201FF0000018080");
 	}
 	
 	@Test
@@ -104,11 +103,11 @@ public class ReadBinaryInputIntegrationTest {
 		List<Byte> dataExtraLong = asList(toObject(parseHexBinary("C7010100020000000002000000")));
 		outstation.addRequestHandler(mockBinaryInputStaticReadRequestHandler);
 		outstation.getApplicationLayer().dataReceived(dummyMessageProperties, dataShort);
-		assertThat(transportData, is("C7810000010100000000010201FF0000018080"));
+		assertThat(transportData).isEqualTo("C7810000010100000000010201FF0000018080");
 		outstation.getApplicationLayer().dataReceived(dummyMessageProperties, dataLong);
-		assertThat(transportData, is("C7810000010100000000010201FF0000018080"));
+		assertThat(transportData).isEqualTo("C7810000010100000000010201FF0000018080");
 		outstation.getApplicationLayer().dataReceived(dummyMessageProperties, dataExtraLong);
-		assertThat(transportData, is("C7810000010100000000010201FF0000018080"));
+		assertThat(transportData).isEqualTo("C7810000010100000000010201FF0000018080");
 	}
 
 	@Test
@@ -119,7 +118,7 @@ public class ReadBinaryInputIntegrationTest {
 		List<Byte> data = asList(toObject(parseHexBinary("C70101002801000100")));
 		outstation.addRequestHandler(mockBinaryInputStaticReadRequestHandler);
 		outstation.getApplicationLayer().dataReceived(dummyMessageProperties, data);
-		assertThat(transportData, is("C7810000010200FFFF80"));
+		assertThat(transportData).isEqualTo("C7810000010200FFFF80");
 	}
 
 	@Test
@@ -129,7 +128,7 @@ public class ReadBinaryInputIntegrationTest {
 		List<Byte> data = asList(toObject(parseHexBinary("C7163C0206")));
 		outstation.addRequestHandler(mockBinaryInputStaticReadRequestHandler);
 		outstation.getApplicationLayer().dataReceived(dummyMessageProperties, data);
-		assertThat(transportData, is("C7810000"));
+		assertThat(transportData).isEqualTo("C7810000");
 	}
 
 	private void buildOutstation() {
