@@ -15,7 +15,7 @@
  */
 package net.sf.jdnp3.ui.web.outstation.message.ws.core;
 
-import static org.apache.commons.lang3.ObjectUtils.defaultIfNull;
+import static org.apache.commons.lang3.ObjectUtils.getIfNull;
 
 import java.io.IOException;
 import java.util.List;
@@ -64,8 +64,8 @@ public class DeviceWebSocket implements Messanger, DatabaseListener {
 		session.setMaxIdleTimeout(0);
 		
 		try {
-			station = (String) defaultIfNull(session.getRequestParameterMap().get("stationCode").get(0), "");
-			device = (String) defaultIfNull(session.getRequestParameterMap().get("deviceCode").get(0), "");
+			station = (String) getIfNull(session.getRequestParameterMap().get("stationCode").get(0), "");
+			device = (String) getIfNull(session.getRequestParameterMap().get("deviceCode").get(0), "");
 		} catch (Exception e) {
 		}
     	
