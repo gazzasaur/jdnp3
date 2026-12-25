@@ -15,12 +15,12 @@
  */
 package net.sf.jdnp3.ui.web.outstation.ui.web;
 
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.RequestScoped;
-import javax.faces.context.FacesContext;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.inject.Named;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.context.FacesContext;
 
-@ManagedBean
+@Named
 @RequestScoped
 public class JsfKeepAlive {
 	public void keepUserSessionAlive() {

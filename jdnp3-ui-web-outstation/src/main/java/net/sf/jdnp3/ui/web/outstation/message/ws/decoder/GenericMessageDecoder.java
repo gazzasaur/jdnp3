@@ -15,16 +15,15 @@
  */
 package net.sf.jdnp3.ui.web.outstation.message.ws.decoder;
 
-import javax.websocket.DecodeException;
-import javax.websocket.Decoder;
-import javax.websocket.EndpointConfig;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import jakarta.websocket.DecodeException;
+import jakarta.websocket.Decoder;
+import jakarta.websocket.EndpointConfig;
 import net.sf.jdnp3.ui.web.outstation.message.ws.model.core.GenericMessage;
 import net.sf.jdnp3.ui.web.outstation.message.ws.model.core.Message;
 

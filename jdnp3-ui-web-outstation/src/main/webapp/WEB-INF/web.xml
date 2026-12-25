@@ -9,17 +9,17 @@
 	</session-config>
 
 	<context-param>
-		<param-name>javax.faces.DEFAULT_SUFFIX</param-name>
+		<param-name>jakarta.faces.FACELETS_SUFFIX</param-name>
 		<param-value>.xhtml</param-value>
 	</context-param>
 
 	<context-param>
-		<param-name>facelets.LIBRARIES</param-name>
+		<param-name>jakarta.faces.FACELETS_LIBRARIES</param-name>
 		<param-value>/WEB-INF/jdnp3.taglib.xml</param-value>
 	</context-param>
 
 	<context-param>
-		<param-name>javax.faces.FACELETS_REFRESH_PERIOD</param-name>
+		<param-name>jakarta.faces.FACELETS_REFRESH_PERIOD</param-name>
 		<param-value>0</param-value>
 	</context-param>
 
@@ -29,7 +29,7 @@
 	</context-param>
 
 	<context-param>
-		<param-name>javax.faces.STATE_SAVING_MEHOD</param-name>
+		<param-name>jakarta.faces.STATE_SAVING_METHOD</param-name>
 		<param-value>server</param-value>
 	</context-param>
 
@@ -39,7 +39,7 @@
 
 	<servlet>
 		<servlet-name>faces</servlet-name>
-		<servlet-class>javax.faces.webapp.FacesServlet</servlet-class>
+		<servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
 	</servlet>
 	<servlet-mapping>
 		<servlet-name>faces</servlet-name>

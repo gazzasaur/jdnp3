@@ -632,9 +632,9 @@
 		</property>
 	</bean>
 
-	<bean id="webAppContext" class="org.eclipse.jetty.webapp.WebAppContext">
+	<bean id="webAppContext" class="org.eclipse.jetty.ee11.webapp.WebAppContext">
 		<property name="contextPath" value="/" />
-		<property name="resourceBase" value="src/main/webapp/" />
+		<property name="baseResourceAsString" value="src/main/webapp/" />
 		<property name="descriptor" value="src/main/webapp/WEB-INF/web.xml" />
 	</bean>
 	
@@ -642,47 +642,17 @@
 		<constructor-arg name="port" value="8080" />
 		<property name="handler" ref="webAppContext" />
 	</bean>
-	
+
+	<bean id="webSocketConfigurator" class="net.sf.jdnp3.ui.web.outstation.ui.web.WebSocketConfigurator">
+	</bean>
+
 	<bean class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
-		<property name="targetClass" value="org.eclipse.jetty.websocket.jsr356.server.deploy.WebSocketServerContainerInitializer" />
-		<property name="targetMethod" value="configureContext" />
+		<property name="targetClass" value="org.eclipse.jetty.ee11.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer" />
+		<property name="targetMethod" value="configure" />
 		<property name="arguments">
 			<list>
 				<ref bean="webAppContext" />
-			</list>
-		</property>
-	</bean>
-
-	<bean id="serverContainer" factory-bean="webAppContext" factory-method="getAttribute">
-		<constructor-arg name="name" value="javax.websocket.server.ServerContainer" />
-	</bean>
-
-	<bean class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
-		<property name="targetObject" ref="serverContainer" />
-		<property name="targetMethod" value="addEndpoint" />
-		<property name="arguments">
-			<list>
-				<value type="java.lang.Class">net.sf.jdnp3.ui.web.outstation.message.ws.core.DeviceWebSocket</value>
-			</list>
-		</property>
-	</bean>
-
-	<bean class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
-		<property name="targetObject" ref="serverContainer" />
-		<property name="targetMethod" value="addEndpoint" />
-		<property name="arguments">
-			<list>
-				<value type="java.lang.Class">net.sf.jdnp3.ui.web.outstation.message.ws.core.GlobalDeviceWebSocket</value>
-			</list>
-		</property>
-	</bean>
-
-	<bean class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
-		<property name="targetObject" ref="serverContainer" />
-		<property name="targetMethod" value="addEndpoint" />
-		<property name="arguments">
-			<list>
-				<value type="java.lang.Class">net.sf.jdnp3.ui.web.outstation.message.ws.core.StationWebSocket</value>
+				<ref bean="webSocketConfigurator" />
 			</list>
 		</property>
 	</bean>
