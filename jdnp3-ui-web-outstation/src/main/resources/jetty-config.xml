@@ -637,7 +637,7 @@
 		<property name="baseResourceAsString" value="src/main/webapp/" />
 		<property name="descriptor" value="src/main/webapp/WEB-INF/web.xml" />
 	</bean>
-	
+
 	<bean id="server" class="org.eclipse.jetty.server.Server">
 		<constructor-arg name="port" value="8080" />
 		<property name="handler" ref="webAppContext" />
